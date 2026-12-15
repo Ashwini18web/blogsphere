@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | BlogSphere</title>
+  <meta name="description" content="Log in to BlogSphere to write, bookmark and follow your favourite authors.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/auth.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script src="js/server-data.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="auth-shell">
+    <aside class="auth-brand">
+      <div class="auth-brand-inner">
+        <span class="hero-tag"><i class="fa-solid fa-feather-pointed"></i> Explore. Write. Inspire.</span>
+        <h1>Welcome back</h1>
+        <p>Pick up where you left off: your bookmarks, the authors you follow and your drafts are waiting.</p>
+        <ul class="auth-points">
+          <li><i class="fa-solid fa-bookmark"></i> Save articles to read later</li>
+          <li><i class="fa-solid fa-user-plus"></i> Follow writers you trust</li>
+          <li><i class="fa-solid fa-pen-nib"></i> Write and publish your own articles</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Log in to your account</h2>
+        <p class="auth-sub">New to BlogSphere? <a href="register.html">Create a free account</a></p>
+
+        <div class="demo-note" role="note"><i class="fa-solid fa-circle-info"></i><span>Frontend demo: this form only checks your input. No real sign-in happens until the backend is built.</span></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label class="bs-label" for="loginId">Email or username</label>
+            <div class="input-wrap"><i class="fa-regular fa-user"></i>
+              <input class="bs-input" id="loginId" type="text" autocomplete="username" placeholder="you@example.com or your_username" aria-describedby="loginIdError"></div>
+            <div class="bs-error" id="loginIdError" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <div class="label-row"><label class="bs-label" for="loginPw">Password</label><button type="button" class="link-btn" id="forgotLink">Forgot password?</button></div>
+            <div class="input-wrap"><i class="fa-solid fa-lock"></i>
+              <input class="bs-input pw-input" id="loginPw" type="password" autocomplete="current-password" placeholder="Your password" aria-describedby="loginPwError">
+              <button type="button" class="pw-toggle" data-pw="loginPw" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></div>
+            <div class="bs-error" id="loginPwError" aria-live="polite"></div>
+          </div>
+
+          <label class="check-row"><input type="checkbox" id="loginRemember"> <span>Remember me on this device <small>(saves only your email or username, never your password)</small></span></label>
+
+          <button class="bs-btn bs-btn-primary bs-btn-lg w-100" type="submit" id="loginSubmit">Log in</button>
+        </form>
+
+        <div class="auth-done" id="loginDone" hidden>
+          <span class="done-icon"><i class="fa-solid fa-circle-check"></i></span>
+          <h2>Your details look valid</h2>
+          <p>Demo mode: nobody was signed in, because real authentication is added in the backend stage. You can keep exploring the website.</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a class="bs-btn bs-btn-primary" href="index.html">Go to homepage</a>
+            <a class="bs-btn bs-btn-outline" href="explore.html">Explore articles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Forgot password window -->
+  <div class="modal-bs" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle" hidden>
+    <div class="modal-panel sm">
+      <div class="modal-head"><h2 id="forgotTitle">Reset your password</h2><button type="button" class="bs-btn bs-btn-outline bs-btn-sm" id="forgotClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body-pad">
+        <form id="forgotForm" novalidate>
+          <p>Enter the email you registered with and we will send you a reset link.</p>
+          <label class="bs-label" for="forgotEmail">Email address</label>
+          <input class="bs-input" id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="forgotEmailError">
+          <div class="bs-error" id="forgotEmailError" aria-live="polite"></div>
+          <button class="bs-btn bs-btn-primary w-100 mt-3" type="submit">Send reset link</button>
+        </form>
+        <div class="auth-done tight" id="forgotDone" hidden>
+          <span class="done-icon"><i class="fa-regular fa-envelope"></i></span>
+          <h3>Check your inbox</h3>
+          <p>Demo mode: no email is sent, because there is no server yet. In the real version you will receive a reset link.</p>
+          <button type="button" class="bs-btn bs-btn-outline" id="forgotOk">Back to log in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>

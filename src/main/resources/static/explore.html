@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Articles | BlogSphere</title>
+  <meta name="description" content="Search and filter BlogSphere articles by category, popularity and reading time.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/explore.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script src="js/server-data.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Page header with the main search box -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-bs"><a href="index.html">Home</a> / Explore</div>
+        <h1>Explore Articles</h1>
+        <p>Search by title, topic or author, then narrow the results by category, popularity and reading time.</p>
+        <div class="page-search-wrap">
+          <form class="page-search" id="exploreForm" role="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="searchInput" placeholder="Search articles, topics or authors" aria-label="Search articles" autocomplete="off">
+            <button class="bs-btn bs-btn-primary" type="submit">Search</button>
+          </form>
+          <ul class="suggest" id="suggestList" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters and results -->
+    <section class="section pt-4" id="resultsTop">
+      <div class="container">
+        <div class="cat-chips" id="catChips" role="group" aria-label="Filter by category"></div>
+
+        <div class="toolbar">
+          <p class="results-text" id="resultsText" aria-live="polite"></p>
+          <div class="toolbar-controls">
+            <div class="view-toggle" id="viewToggle" role="group" aria-label="Choose how to show articles">
+              <button type="button" data-view="category" class="active" aria-pressed="true"><i class="fa-solid fa-layer-group"></i> By category</button>
+              <button type="button" data-view="all" aria-pressed="false"><i class="fa-solid fa-table-cells-large"></i> All articles</button>
+            </div>
+            <label class="visually-hidden" for="sortSelect">Sort articles</label>
+            <select class="bs-input bs-select" id="sortSelect">
+              <option value="latest">Latest</option>
+              <option value="popular">Most popular</option>
+              <option value="viewed">Most viewed</option>
+              <option value="liked">Most liked</option>
+            </select>
+            <label class="visually-hidden" for="readSelect">Reading time</label>
+            <select class="bs-input bs-select" id="readSelect">
+              <option value="any">Any reading time</option>
+              <option value="short">Up to 5 min</option>
+              <option value="medium">6 to 10 min</option>
+              <option value="long">Over 10 min</option>
+            </select>
+            <button class="bs-btn bs-btn-outline bs-btn-sm" id="clearBtn" type="button" hidden><i class="fa-solid fa-xmark"></i> Clear filters</button>
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+
+        <div id="resultsGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <h3>No articles found</h3>
+          <p>Try a different word, or remove some filters to see more articles.</p>
+          <button class="bs-btn bs-btn-primary" id="emptyClear" type="button">Clear filters</button>
+        </div>
+
+        <nav id="pagination" aria-label="Pagination"></nav>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- search.js (engine) first, then explore.js (page logic) -->
+  <script src="js/search.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

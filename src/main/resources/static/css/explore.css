@@ -1,0 +1,88 @@
+/* =====================================================================
+   BlogSphere explore.css  (Explore and Categories pages)
+   Search box | Category chips | Toolbar | Filter tags | Pagination
+   Empty state | Category cards | Call-to-action strip
+   ===================================================================== */
+[hidden]{display:none!important}
+
+/* ---------- Search box in the page header ---------- */
+.page-search-wrap{position:relative;max-width:640px}
+.page-search{display:flex;align-items:center;gap:.4rem;background:#fff;border-radius:var(--r-pill);padding:.4rem .4rem .4rem 1.2rem;box-shadow:var(--sh-lg)}
+.page-search i{color:#6B7B84}
+.page-search input{flex:1;min-width:0;border:0;background:transparent;padding:.6rem .3rem;font:inherit;color:#1E2A32}
+.page-search input:focus{outline:none}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + .5rem);z-index:30;list-style:none;margin:0;padding:.4rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh-lg)}
+.suggest a{display:flex;align-items:center;gap:.7rem;padding:.6rem .8rem;border-radius:var(--r-sm);color:var(--text);font-weight:600;font-size:.92rem}
+.suggest a:hover,.suggest a:focus{background:var(--teal-soft);color:var(--on-teal-soft)}
+.suggest i{color:var(--teal)}
+.suggest small{margin-left:auto;padding-left:.6rem;color:var(--text-muted);font-weight:500;white-space:nowrap}
+
+/* ---------- Category chips (scroll sideways on small screens) ---------- */
+.cat-chips{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .8rem;margin-bottom:.6rem;scrollbar-width:thin}
+.cat-chips .bs-chip{flex:none}
+.chip-count{font-size:.74rem;opacity:.7}
+
+/* ---------- Toolbar: result text, sort, reading time, clear ---------- */
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+.results-text{margin:0;color:var(--text-muted)}
+.results-text b{color:var(--text)}
+.toolbar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.bs-select{width:auto;min-width:170px;padding:.55rem 2rem .55rem .9rem;font-size:.92rem;cursor:pointer}
+
+/* ---------- Removable filter tags ---------- */
+.active-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.active-filters:empty{display:none}
+.filter-tag{display:inline-flex;align-items:center;gap:.5rem;border:0;background:var(--teal-soft);color:var(--on-teal-soft);border-radius:var(--r-pill);padding:.3rem .8rem;font:600 .85rem var(--font-ui);cursor:pointer;transition:background .2s,color .2s}
+.filter-tag:hover{background:var(--teal);color:#fff}
+
+/* ---------- Pagination ---------- */
+.bs-pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:2.5rem 0 0}
+.page-btn{min-width:42px;height:42px;padding:0 .4rem;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);font:700 .95rem var(--font-ui);cursor:pointer;transition:all .2s}
+.page-btn:hover:not(:disabled):not(.active){border-color:var(--teal);color:var(--teal)}
+.page-btn.active{background:var(--grad);border-color:transparent;color:#fff}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- Empty state ---------- */
+.empty-state{text-align:center;padding:3.5rem 1rem}
+.empty-icon{display:inline-grid;place-items:center;width:82px;height:82px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:2rem;margin-bottom:1rem}
+.empty-state p{max-width:42ch;margin:0 auto 1.3rem}
+
+/* ---------- Category cards ---------- */
+.cat-card{position:relative;display:flex;flex-direction:column;height:100%;padding:1.6rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm);transition:transform .25s,box-shadow .25s,border-color .25s;animation:cardIn .4s ease both}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--sh-md);border-color:var(--teal)}
+.cat-card__icon{display:grid;place-items:center;width:60px;height:60px;border-radius:18px;font-size:1.5rem;margin-bottom:1rem}
+.tone-0 .cat-card__icon{background:var(--teal-soft);color:var(--teal)}
+.tone-1 .cat-card__icon{background:var(--amber-soft);color:var(--amber-dark)}
+.tone-2 .cat-card__icon{background:var(--bg-alt);color:var(--text)}
+.cat-card h3{font-size:1.2rem;margin-bottom:.4rem}
+.cat-card p{flex:1;font-size:.93rem}
+.cat-card__foot{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.cat-card__count{font-weight:700;font-size:.88rem;color:var(--text-muted)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Call-to-action strip ---------- */
+.cta-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;padding:2rem 2.2rem;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--charcoal),var(--charcoal-2));color:#fff;box-shadow:var(--sh-md)}
+.cta-strip h3{color:#fff;margin-bottom:.2rem}
+.cta-strip p{color:#C9D6DB;margin:0}
+
+/* ---------- View toggle (By category | All articles) ---------- */
+.view-toggle{display:inline-flex;border:1.5px solid var(--border);border-radius:var(--r-pill);overflow:hidden;background:var(--card)}
+.view-toggle button{display:inline-flex;align-items:center;gap:.45rem;border:0;background:transparent;padding:.5rem 1rem;font:600 .88rem var(--font-ui);color:var(--text);cursor:pointer;transition:background .2s,color .2s}
+.view-toggle button:hover:not(.active){background:var(--bg-alt)}
+.view-toggle button.active{background:var(--charcoal);color:#fff}
+
+/* ---------- Articles grouped by category ---------- */
+.cat-section{padding:2.4rem 0;border-top:1px solid var(--border)}
+.cat-section:first-child{border-top:0;padding-top:.8rem}
+.cat-info{display:flex;flex-direction:column;gap:1rem;position:sticky;top:calc(var(--header-h) + 1.2rem)}
+.cat-info__icon{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--teal-soft);color:var(--teal);font-size:1.4rem}
+.cat-info h2{font-size:1.5rem;margin-bottom:.4rem}
+.cat-info p{font-size:.93rem;margin-bottom:.8rem}
+.cat-info__count{display:inline-block;font-weight:700;font-size:.82rem;padding:.25rem .75rem;border-radius:var(--r-pill);background:var(--amber-soft);color:var(--amber-dark)}
+.cat-info__link{display:block;margin-top:.8rem;font-weight:700;font-size:.92rem}
+.cat-info__link i{transition:transform .2s} .cat-info__link:hover i{transform:translateX(4px)}
+
+/* ---------- Spacing polish ---------- */
+.cat-chips{margin-bottom:1.2rem}
+.toolbar{padding-bottom:1.2rem;margin-bottom:1.4rem;border-bottom:1px solid var(--border)}
+.active-filters{margin-top:-.4rem}

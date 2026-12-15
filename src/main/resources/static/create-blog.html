@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write an Article | BlogSphere</title>
+  <meta name="description" content="Write, preview and publish your article on BlogSphere with a simple rich text editor.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <!-- blog.css gives the preview the same look as a real article page -->
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/blog.css" rel="stylesheet">
+  <link href="css/editor.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script src="js/server-data.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb-bs"><a href="index.html">Home</a> / Write</div>
+        <h1>Write a New Article</h1>
+        <p>Share your knowledge, thoughts or experience. Your work is saved automatically as a draft while you type.</p>
+      </div>
+    </section>
+
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <form id="articleForm" novalidate>
+              <div class="field">
+                <div class="field-head"><label class="bs-label" for="titleInput">Title</label><span class="counter"><span id="titleCount">0</span>/120</span></div>
+                <input class="bs-input" id="titleInput" maxlength="120" placeholder="A clear title that tells readers what they will learn" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <div class="field-head"><label class="bs-label" for="descInput">Short description</label><span class="counter"><span id="descCount">0</span>/200</span></div>
+                <textarea class="bs-input" id="descInput" rows="2" maxlength="200" placeholder="One or two sentences that appear on article cards"></textarea>
+              </div>
+
+              <div class="row g-3 field">
+                <div class="col-md-5">
+                  <label class="bs-label" for="categorySelect">Category</label>
+                  <select class="bs-input" id="categorySelect"><option value="">Choose a category</option></select>
+                </div>
+                <div class="col-md-7">
+                  <label class="bs-label" for="tagInput">Tags <small class="text-muted">(up to 5, press Enter or comma)</small></label>
+                  <div class="tag-box" id="tagBox">
+                    <span id="tagChips"></span>
+                    <input id="tagInput" placeholder="For example: java, beginners" maxlength="20" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="bs-label">Featured image</span>
+                <div id="coverEmpty">
+                  <label class="dropzone" id="dropzone" for="coverInput">
+                    <i class="fa-regular fa-image"></i>
+                    <strong>Click to upload or drag an image here</strong>
+                    <small>JPG, PNG, WebP or GIF, up to 5 MB. It is resized automatically.</small>
+                  </label>
+                </div>
+                <div class="cover-preview" id="coverPreview" hidden>
+                  <img id="coverImg" alt="Preview of the featured image">
+                  <button type="button" class="bs-btn bs-btn-light bs-btn-sm" id="coverRemove"><i class="fa-regular fa-trash-can"></i> Remove</button>
+                </div>
+                <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+              </div>
+
+              <div class="field">
+                <span class="bs-label" id="editorLabel">Article</span>
+                <div class="editor-wrap">
+                  <div class="toolbar-ed" id="toolbar" role="toolbar" aria-label="Text formatting">
+                    <button type="button" class="tb-btn" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><i class="fa-solid fa-bold"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i class="fa-solid fa-italic"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline"><i class="fa-solid fa-underline"></i></button>
+                    <span class="tb-sep"></span>
+                    <button type="button" class="tb-btn" data-cmd="h2" title="Heading" aria-label="Heading">H2</button>
+                    <button type="button" class="tb-btn" data-cmd="h3" title="Sub-heading" aria-label="Sub-heading">H3</button>
+                    <button type="button" class="tb-btn" data-cmd="p" title="Normal paragraph" aria-label="Paragraph"><i class="fa-solid fa-paragraph"></i></button>
+                    <span class="tb-sep"></span>
+                    <button type="button" class="tb-btn" data-cmd="ul" title="Bullet list" aria-label="Bullet list"><i class="fa-solid fa-list-ul"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="ol" title="Numbered list" aria-label="Numbered list"><i class="fa-solid fa-list-ol"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="quote" title="Quote" aria-label="Quote"><i class="fa-solid fa-quote-left"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="code" title="Code block" aria-label="Code block"><i class="fa-solid fa-code"></i></button>
+                    <span class="tb-sep"></span>
+                    <button type="button" class="tb-btn" data-cmd="link" title="Add link to selected text" aria-label="Add link"><i class="fa-solid fa-link"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="unlink" title="Remove link" aria-label="Remove link"><i class="fa-solid fa-link-slash"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="image" title="Insert image" aria-label="Insert image"><i class="fa-regular fa-image"></i></button>
+                    <span class="tb-sep"></span>
+                    <button type="button" class="tb-btn" data-cmd="undo" title="Undo" aria-label="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="redo" title="Redo" aria-label="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button type="button" class="tb-btn" data-cmd="clear" title="Clear formatting" aria-label="Clear formatting"><i class="fa-solid fa-eraser"></i></button>
+                  </div>
+                  <div class="editor-area article-body" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="editorLabel" data-placeholder="Start writing your article here..."></div>
+                  <div class="editor-status"><span><b id="wordCount">0</b> words &middot; <b id="readTime">1</b> min read</span><span id="saveStatus">Not saved yet</span></div>
+                </div>
+                <input type="file" id="editorImageInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="bs-btn bs-btn-outline" id="previewBtn"><i class="fa-regular fa-eye"></i> Preview</button>
+                <button type="button" class="bs-btn bs-btn-outline" id="saveBtn"><i class="fa-regular fa-floppy-disk"></i> Save draft</button>
+                <button type="button" class="bs-btn bs-btn-accent" id="publishBtn"><i class="fa-solid fa-paper-plane"></i> Publish</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="col-lg-4">
+            <div class="side-sticky">
+              <div class="side-card">
+                <h3>Before you publish</h3>
+                <ul class="check-list" id="checkList"></ul>
+              </div>
+              <div class="side-card">
+                <h3>Your drafts</h3>
+                <div id="draftList"></div>
+              </div>
+              <div class="side-card">
+                <h3>Writing tips</h3>
+                <ul class="tip-list">
+                  <li>Open with the problem or the story, not the background.</li>
+                  <li>Use short paragraphs and clear H2 headings.</li>
+                  <li>Add one example or screenshot for every big idea.</li>
+                  <li>End with one clear takeaway.</li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preview window -->
+  <div class="modal-bs" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-head"><h2 id="previewTitle">Preview</h2><button type="button" class="bs-btn bs-btn-outline bs-btn-sm" id="previewClose"><i class="fa-solid fa-xmark"></i> Back to editing</button></div>
+      <div class="modal-body-bs" id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- Published message -->
+  <div class="modal-bs" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle" hidden>
+    <div class="modal-panel sm">
+      <div class="publish-done">
+        <span class="nf-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <h2 id="publishTitle">Article published</h2>
+        <p>Your article is saved on the server and now appears on the website for everyone.</p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+          <a class="bs-btn bs-btn-primary" href="create-blog.html">Write another</a>
+          <a class="bs-btn bs-btn-outline" href="index.html">Go to homepage</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="js/editor.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>

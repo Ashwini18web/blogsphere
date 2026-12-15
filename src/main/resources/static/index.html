@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlogSphere | Explore. Write. Inspire.</title>
+  <meta name="description" content="BlogSphere is a community where writers and readers share knowledge, thoughts and experiences through articles.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <!-- CSS order: shared design system, this page, responsive rules last -->
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/home.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script src="js/server-data.js"></script>
+</head>
+<body>
+  <!-- Sections 1 and 2: navigation bar and logo (built by main.js) -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Sections 3 to 8: hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="hero-tag"><i class="fa-solid fa-feather-pointed"></i> Explore. Write. Inspire.</span>
+            <h1 id="heroTitle">Discover Stories That Inspire. <span>Share Ideas That Matter.</span></h1>
+            <p class="lead">BlogSphere is a community where writers and readers share knowledge, thoughts and experiences through articles. Learn something new today, or write the article someone else needs tomorrow.</p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a class="bs-btn bs-btn-accent bs-btn-lg" href="explore.html"><i class="fa-solid fa-compass"></i> Explore Articles</a>
+              <a class="bs-btn bs-btn-ghost bs-btn-lg" href="create-blog.html"><i class="fa-solid fa-pen-nib"></i> Start Writing</a>
+            </div>
+            <form class="hero-search" id="heroSearch" action="explore.html" method="get" role="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" name="q" id="heroQuery" placeholder="Search articles, topics or authors" aria-label="Search articles">
+              <button class="bs-btn bs-btn-primary" type="submit">Search</button>
+            </form>
+            <div class="hero-topics">
+              <span>Popular:</span>
+              <a href="explore.html?category=artificial-intelligence">AI</a>
+              <a href="explore.html?category=programming">Programming</a>
+              <a href="explore.html?category=career">Career</a>
+              <a href="explore.html?category=finance">Finance</a>
+              <a href="explore.html?category=health">Health</a>
+            </div>
+          </div>
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="hero-visual" aria-hidden="true">
+              <img class="hv hv-1" src="ai.png" alt="">
+              <img class="hv hv-2" src="Career.png" alt="">
+              <img class="hv hv-3" src="fitness.png" alt="">
+              <div class="hv-chip hv-chip-1"><i class="fa-solid fa-fire"></i> 12k readers this week</div>
+              <div class="hv-chip hv-chip-2"><i class="fa-solid fa-pen-nib"></i> 3 new stories today</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: featured articles (filled by home.js) -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-title-row reveal">
+          <div><span class="eyebrow">Editor's picks</span><h2>Featured Articles</h2></div>
+          <a class="bs-link-more" href="explore.html">View all <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 10: trending articles (filled by home.js) -->
+    <section class="section section-alt" id="trending">
+      <div class="container">
+        <div class="section-title-row reveal">
+          <div><span class="eyebrow">What readers love</span><h2>Trending Articles</h2></div>
+          <a class="bs-link-more" href="trending.html">See all trending <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-8"><div class="trend-list" id="trendList"></div></div>
+          <div class="col-lg-4">
+            <div class="topic-box reveal">
+              <h3>Hot topics</h3>
+              <p>Tap a topic to see related articles.</p>
+              <div id="topicCloud"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: explore categories (filled by home.js) -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-title-row reveal">
+          <div><span class="eyebrow">Find your interest</span><h2>Explore Categories</h2></div>
+          <a class="bs-link-more" href="categories.html">All categories <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-3" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 12: latest articles (filled by home.js) -->
+    <section class="section section-alt" id="latest">
+      <div class="container">
+        <div class="section-title-row reveal">
+          <div><span class="eyebrow">Fresh from writers</span><h2>Latest Articles</h2></div>
+          <a class="bs-link-more" href="explore.html">Browse all <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="latestGrid"></div>
+        <div class="text-center mt-5"><a class="bs-btn bs-btn-outline" href="explore.html">Explore more articles</a></div>
+      </div>
+    </section>
+
+    <!-- Section 13: popular authors (filled by home.js) -->
+    <section class="section" id="authors">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Voices to follow</span>
+          <h2>Popular Authors</h2>
+          <p>Follow writers whose ideas you trust and never miss their next article.</p>
+        </div>
+        <div class="row g-4" id="authorGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 14: newsletter subscription -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="newsletter reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <h2>Get the best stories every week</h2>
+              <p>One short email with the most useful articles from BlogSphere. No spam, and you can unsubscribe at any time.</p>
+            </div>
+            <div class="col-lg-6">
+              <form id="newsletterForm" novalidate>
+                <div class="newsletter-row">
+                  <label class="visually-hidden" for="newsEmail">Email address</label>
+                  <input class="bs-input" id="newsEmail" type="email" placeholder="you@example.com" autocomplete="email">
+                  <button class="bs-btn bs-btn-accent" type="submit">Subscribe</button>
+                </div>
+                <div class="bs-error" id="newsError" aria-live="polite"></div>
+                <small class="newsletter-note">Demo: your email is saved only in this browser.</small>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 15: why choose BlogSphere -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why BlogSphere</span>
+          <h2>Built for readers and writers</h2>
+          <p>Everything you need to learn, write and grow, in one clean place.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal"><div class="why-card"><span class="why-icon"><i class="fa-solid fa-pen-nib"></i></span><h3>Write without friction</h3><p>A clean editor with formatting tools and a live preview, so you can focus on your ideas.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="why-card"><span class="why-icon"><i class="fa-solid fa-users"></i></span><h3>Reach real readers</h3><p>Categories, trending lists and search help the right readers find your articles.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="why-card"><span class="why-icon"><i class="fa-solid fa-graduation-cap"></i></span><h3>Learn from experience</h3><p>Guides, honest opinions and real stories from students and professionals.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="why-card"><span class="why-icon"><i class="fa-solid fa-book-open-reader"></i></span><h3>A comfortable reading mode</h3><p>Dark mode, adjustable font size and a reading progress bar on every article.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="why-card"><span class="why-icon"><i class="fa-solid fa-bookmark"></i></span><h3>Your personal library</h3><p>Bookmark articles to read later and follow authors to build your own feed.</p></div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="why-card"><span class="why-icon"><i class="fa-solid fa-chart-line"></i></span><h3>See your impact</h3><p>A dashboard with views, likes, comments and followers for every article you publish.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 16: community statistics (numbers count up when scrolled into view) -->
+    <section class="stats-band" aria-label="Community statistics">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3"><div class="stat-num" data-count="2400">0</div><div class="stat-label">Active writers</div></div>
+          <div class="col-6 col-lg-3"><div class="stat-num" data-count="9800">0</div><div class="stat-label">Articles published</div></div>
+          <div class="col-6 col-lg-3"><div class="stat-num" data-count="480000">0</div><div class="stat-label">Monthly readers</div></div>
+          <div class="col-6 col-lg-3"><div class="stat-num" data-count="36000">0</div><div class="stat-label">Comments shared</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 17: testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Community voices</span>
+          <h2>What our community says</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 reveal"><figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <blockquote>I wrote about my internship once and got messages from students across the country. BlogSphere made sharing feel easy.</blockquote>
+            <figcaption><img src="assets/avatars/author-3.svg" alt=""><span><b>Sana Sheikh</b><small>Student writer</small></span></figcaption></figure></div>
+          <div class="col-lg-4 reveal"><figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <blockquote>The reading experience is clean and free of distractions. My health articles reach the people who actually need them.</blockquote>
+            <figcaption><img src="assets/avatars/author-5.svg" alt=""><span><b>Priya Nair</b><small>Wellness coach</small></span></figcaption></figure></div>
+          <div class="col-lg-4 reveal"><figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <blockquote>I follow writers I trust and bookmark everything. It is the first place I look when I want to learn something new.</blockquote>
+            <figcaption><img src="assets/avatars/author-6.svg" alt=""><span><b>Vikram Rao</b><small>Travel writer</small></span></figcaption></figure></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 18: footer (built by main.js) -->
+  <div id="site-footer"></div>
+
+  <!-- home.js runs after main.js and uses its data and helper functions -->
+  <script src="js/home.js"></script>
+</body>
+</html>

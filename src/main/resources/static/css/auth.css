@@ -1,0 +1,62 @@
+/* =====================================================================
+   BlogSphere auth.css  (login.html and register.html)
+   Layout | Brand panel | Card | Fields | Password | Messages
+   ===================================================================== */
+
+/* ---------- Layout: brand panel on the left, form on the right ---------- */
+.auth-shell{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;min-height:calc(100vh - var(--header-h))}
+.auth-brand{position:relative;display:flex;align-items:center;padding:3rem 2.5rem;color:#fff;
+  background:radial-gradient(520px 320px at 90% 0%,rgba(20,184,163,.32),transparent 60%),radial-gradient(420px 300px at 0% 100%,rgba(245,165,36,.16),transparent 60%),var(--charcoal)}
+.auth-brand-inner{max-width:420px;margin:0 auto}
+.auth-brand .hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#FFD27A;font-weight:600;font-size:.85rem;padding:.35rem .95rem;border-radius:var(--r-pill);margin-bottom:1.3rem}
+.auth-brand h1{color:#fff;font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:1rem}
+.auth-brand p{color:#C9D6DB;font-size:1.05rem;margin-bottom:1.6rem}
+.auth-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.auth-points li{display:flex;align-items:center;gap:.9rem;color:#E6EEF0;font-weight:600}
+.auth-points i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);color:#FFD27A}
+
+/* ---------- Form side ---------- */
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:2.5rem 1.2rem;background:var(--bg-alt)}
+.auth-card{width:100%;max-width:460px;padding:2.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-md)}
+.auth-card.wide{max-width:640px}
+.auth-card h2{font-size:1.7rem;margin-bottom:.3rem}
+.auth-sub{margin-bottom:1.2rem}
+.demo-note{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:1.5rem;padding:.8rem 1rem;border-radius:var(--r-md);background:var(--amber-soft);border-left:4px solid var(--amber);font-size:.86rem;color:var(--text)}
+.demo-note i{color:var(--amber-dark);margin-top:.2rem}
+
+/* ---------- Fields ---------- */
+.field{margin-bottom:1.1rem}
+.label-row{display:flex;justify-content:space-between;align-items:baseline}
+.input-wrap{position:relative}
+.input-wrap>i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.input-wrap .bs-input{padding-left:2.6rem}
+.input-wrap .bs-input.pw-input{padding-right:3rem}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--text-muted);cursor:pointer}
+.pw-toggle:hover{background:var(--bg-alt);color:var(--teal)}
+.bs-error{min-height:1.1rem}
+.field-hint{display:block;margin-top:.25rem;color:var(--text-muted);font-size:.8rem}
+.link-btn{border:0;background:transparent;padding:0;color:var(--teal);font:600 .88rem var(--font-ui);cursor:pointer;text-decoration:underline}
+.link-btn:hover{color:var(--teal-dark)}
+.check-row{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:1.3rem;font-size:.92rem;cursor:pointer}
+.check-row input{width:1.1rem;height:1.1rem;margin-top:.2rem;accent-color:var(--teal);flex:none}
+.check-row small{color:var(--text-muted)}
+
+/* ---------- Password strength ---------- */
+.pw-meter{height:6px;margin-top:.5rem;border-radius:99px;background:var(--bg-alt);overflow:hidden}
+.pw-meter span{display:block;height:100%;width:0;border-radius:99px;transition:width .25s,background .25s}
+.pw-checks{list-style:none;margin:-.2rem 0 1.2rem;padding:.8rem 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem;font-size:.82rem;color:var(--text-muted);background:var(--bg-alt);border-radius:var(--r-md)}
+.pw-checks li{display:flex;gap:.5rem;align-items:center}
+.pw-checks li.ok{color:var(--text)} .pw-checks li.ok i{color:var(--teal)}
+
+/* ---------- Profile picture ---------- */
+.avatar-field{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.3rem}
+.avatar-box{display:grid;place-items:center;flex:none;width:84px;height:84px;overflow:hidden;border-radius:50%;border:2px dashed var(--border);background:var(--bg-alt);color:var(--text-muted);font-size:1.8rem}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Success panel and modal text ---------- */
+.auth-done{text-align:center;padding:1rem 0}
+.auth-done.tight{padding:0}
+.done-icon{display:inline-grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:2rem;margin-bottom:1rem}
+.auth-done p{margin-bottom:1.3rem}
+.modal-body-pad{padding:1.4rem 1.6rem 1.6rem}
+.terms-text ol{padding-left:1.2rem;color:var(--text-muted);display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.3rem}
