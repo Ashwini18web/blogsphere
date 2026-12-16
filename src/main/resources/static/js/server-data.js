@@ -5,7 +5,13 @@
   const BASE = 1000;                                   // server article id 5 becomes page id 1005, so it never clashes with sample ids
   window.ME = get('/api/auth/me');                     // null when nobody is logged in
   window.SERVER_BASE = BASE;
-
+  const page = location.pathname.split('/').pop();
+  const needsLogin = ['create-blog.html', 'user-dashboard.html', 'bookmarks.html', 'notifications.html'];
+  if (!window.ME && needsLogin.includes(page)) {
+    document.documentElement.style.display = 'none';
+    location.replace('login.html');
+    return;
+  }
   function toArticle(s) {
     const aid = BASE + s.authorId;
     if (!AUTHORS.some(a => a.id === aid))
