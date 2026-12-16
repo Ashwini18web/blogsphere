@@ -105,11 +105,12 @@ const SAMPLE_FOLLOWERS = ['Sana Sheikh', 'Rohan Deshmukh', 'Priya Nair', 'Vikram
 
 function userProfile() {
   const u = Store.get('demoUser', null) || {}, s = Store.get('settings', null) || {};
-  return {name: u.name || 'Demo Writer', username: u.username || 'demo_writer', email: u.email || 'demo@example.com', avatar: u.avatar || '',
-    bio: s.bio || '', location: s.location || '', website: s.website || '', prefs: Object.assign({comments: true, follows: true, newsletter: false}, s.prefs || {})};
+  return {name: window.ME ? ME.name : (u.name || 'Demo Writer'), username: window.ME ? ME.username : (u.username || 'demo_writer'), email: u.email || 'demo@example.com', avatar: (window.ME_USER && ME_USER.avatar) || u.avatar || '',
+    bio: (window.ME_USER && ME_USER.bio) || s.bio || '', location: s.location || '', website: s.website || '', prefs: Object.assign({comments: true, follows: true, newsletter: false}, s.prefs || {})};
 }
 /* Articles you published in the editor (real, saved in this browser) + sample articles with sample statistics */
 function myArticles() {
+  if (window.ME) return ARTICLES.filter(a => a.server && a.authorId === SERVER_BASE + ME.id).map(a => ({id: a.id, title: a.title, category: a.category, date: a.date, views: 0, likes: 0, comments: a.comments, readTime: a.readTime, local: false, server: true}));
   const local = Store.get('published', []).map(p => ({id: p.id, title: p.title, category: p.category, date: p.date, views: 0, likes: 0, comments: 0, readTime: p.readTime, local: true}));
   const sample = ARTICLES.filter(a => a.authorId === 1).map(a => ({id: a.id, title: a.title, category: a.category, date: a.date, views: a.views, likes: a.likes, comments: a.comments, readTime: a.readTime, local: false}));
   return [...local, ...sample];
@@ -147,9 +148,9 @@ function userArticles() {
 function userArticlesTable() {
   const q = FILTERS.articles.q.trim().toLowerCase();
   const rows = myArticles().filter(a => !q || (a.title + a.category).toLowerCase().includes(q)).map(a => [
-    a.local ? `<b>${esc(a.title)}</b> ${pill('Your article', 'ok')}` : `<a href="blog-details.html?id=${a.id}">${esc(a.title)}</a> ${pill('Sample')}`,
+    a.local ? `<b>${esc(a.title)}</b> ${pill('Your article', 'ok')}` : `<a href="blog-details.html?id=${a.id}">${esc(a.title)}</a> ${a.server ? pill('Published', 'ok') : pill('Sample')}`,
     esc(a.category), formatDate(a.date), `<span class="num">${num(a.views)}</span>`, `<span class="num">${num(a.likes)}</span>`, `<span class="num">${num(a.comments)}</span>`,
-    `<div class="acts">${a.local ? abtn('Delete', 'delPub', a.id, 'danger') : `<a class="ibtn" href="blog-details.html?id=${a.id}">View</a>`}</div>`]);
+    `<div class="acts">${a.local ? abtn('Delete', 'delPub', a.id, 'danger') : `<a class="ibtn" href="blog-details.html?id=${a.id}">View</a>${a.server ? `<button type="button" class="ibtn danger" onclick="serverDelete(${a.id})">Delete</button>` : ''}`}</div>`]);
   return dtable(['Title', 'Category', 'Date', 'Views', 'Likes', 'Comments', ''], rows, 'No articles match your search.');
 }
 function userDrafts() {

@@ -211,7 +211,7 @@ function renderFooter() {
           <li><a href="login.html">Log in</a></li><li><a href="register.html">Join free</a></li>
           <li><a href="notifications.html">Notifications</a></li></ul></div>
       </div>
-      <div class="bs-footer-bottom"><span>&copy; 2026 BlogSphere. All rights reserved.</span><span>Frontend demo with sample data</span></div>
+      <div class="bs-footer-bottom"><span>&copy; 2026 BlogSphere. All rights reserved.</span><span>Built with Java, Spring Boot and MySQL</span></div>
     </div>
   </footer>`;
 }

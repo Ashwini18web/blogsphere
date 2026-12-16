@@ -159,7 +159,7 @@ function renderArticle(a) {
   const heads = blocks.filter(b => b[0] === 'h').map(b => b[1]);
   const toc = heads.map((t, i) => `<li><a href="#sec-${i + 1}" data-toc="${i + 1}">${esc(t)}</a></li>`).join('');
   const liked = Store.get('likes', []).includes(a.id), saved = Store.get('bookmarks', []).includes(a.id);
-  const following = Store.get('following', []).includes(au.id);
+  const following = au.server ? !!au.followedByMe : Store.get('following', []).includes(au.id);
   const url = encodeURIComponent(location.href.split('#')[0]), title = encodeURIComponent(a.title);
   const sorted = ARTICLES.slice().sort((x, y) => new Date(x.date) - new Date(y.date)), pos = sorted.findIndex(x => x.id === a.id);
   const prev = sorted[pos - 1], next = sorted[pos + 1];
@@ -228,7 +228,7 @@ function renderArticle(a) {
             <img src="${au.avatar}" alt="${esc(au.name)}">
             <h3>${esc(au.name)}</h3><div class="author-role">${esc(au.role)}</div>
             <p>${esc(au.bio)}</p>
-            <div class="author-stats"><span><b id="folCount">${formatNumber(au.followers + (following ? 1 : 0))}</b>followers</span><span><b>${au.articles}</b>articles</span></div>
+            <div class="author-stats"><span><b id="folCount">${formatNumber(au.followers + (au.server ? 0 : following ? 1 : 0))}</b>followers</span><span><b>${au.articles}</b>articles</span></div>
             <div class="author-actions">
               <a class="bs-btn bs-btn-outline bs-btn-sm" href="author-profile.html?id=${au.id}">Profile</a>
               <button type="button" class="bs-btn bs-btn-primary bs-btn-sm ${following ? 'following' : ''}" id="followBtn" aria-pressed="${following}">${following ? 'Following' : 'Follow'}</button>
@@ -278,7 +278,8 @@ function bindArticleActions(a, au) {
     catch (e) { const t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); }
     showToast('Link copied to clipboard', 'success');
   });
-  el('followBtn').addEventListener('click', () => {
+  if (el('followBtn')) el('followBtn').addEventListener('click', () => {
+    if (au.server) return serverFollow(au);
     let list = Store.get('following', []); const on = !list.includes(au.id);
     list = on ? [...list, au.id] : list.filter(x => x !== au.id); Store.set('following', list);
     el('followBtn').classList.toggle('following', on); el('followBtn').setAttribute('aria-pressed', on);
@@ -380,13 +381,13 @@ function initAuthorProfile() {
   const au = raw === null ? AUTHORS.slice().sort((a, b) => b.followers - a.followers)[0] : getAuthor(raw);
   if (!au) { profileNotFound(); return; }
 
-  const extra = (AUTHOR_EXTRA[au.id] || {location: 'India', joined: '2026-12-01'}) || {location: 'India', joined: '2024-01-01'};
+  const extra = AUTHOR_EXTRA[au.id] || {location: 'India', joined: au.joined || '2026-12-01'};
   const mine = ARTICLES.filter(a => a.authorId === au.id);
   const latest = mine.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 4);
   const popular = mine.slice().sort((a, b) => popularity(b) - popularity(a)).slice(0, 3);
   const totalViews = mine.reduce((n, a) => n + a.views, 0), totalLikes = mine.reduce((n, a) => n + a.likes, 0);
   const topics = {}; mine.forEach(a => topics[a.category] = (topics[a.category] || 0) + 1);
-  const following = Store.get('following', []).includes(au.id);
+  const following = au.server ? !!au.followedByMe : Store.get('following', []).includes(au.id);
   const stat = (id, value, label) => `<div class="pstat"><b${id ? ` id="${id}"` : ''}>${value}</b><span>${label}</span></div>`;
 
   document.title = `${au.name} | BlogSphere`;
@@ -402,13 +403,13 @@ function initAuthorProfile() {
         <div class="profile-social">${SOCIALS.map(([n, icon, url]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${n}" title="${n} (sample link)"><i class="${icon}"></i></a>`).join('')}</div>
       </div>
       <div class="profile-actions">
-        <button type="button" class="bs-btn bs-btn-primary ${following ? 'following' : ''}" id="followBtn" aria-pressed="${following}">${following ? 'Following' : 'Follow'}</button>
+        ${window.ME && au.id === SERVER_BASE + ME.id ? '<a class="bs-btn bs-btn-primary" href="edit-profile.html"><i class="fa-solid fa-pen"></i> Edit profile</a>' : `<button type="button" class="bs-btn bs-btn-primary ${following ? 'following' : ''}" id="followBtn" aria-pressed="${following}">${following ? 'Following' : 'Follow'}</button>`}
         <button type="button" class="bs-btn bs-btn-outline" id="shareBtn"><i class="fa-solid fa-link"></i> Copy profile link</button>
       </div>
     </div>
 
     <div class="profile-stats">
-      ${stat('folCount', formatNumber(au.followers + (following ? 1 : 0)), 'Followers')}${stat('', formatNumber(au.following), 'Following')}${stat('', mine.length, mine.length === 1 ? 'Article' : 'Articles')}
+      ${stat('folCount', formatNumber(au.followers + (au.server ? 0 : following ? 1 : 0)), 'Followers')}${stat('', formatNumber(au.following), 'Following')}${stat('', mine.length, mine.length === 1 ? 'Article' : 'Articles')}
       ${stat('', formatNumber(totalViews), 'Total views')}${stat('', formatNumber(totalLikes), 'Total likes')}
     </div>
 
@@ -435,7 +436,8 @@ function initAuthorProfile() {
     </div>
   </div>`;
 
-  el('followBtn').addEventListener('click', () => {
+  if (el('followBtn')) el('followBtn').addEventListener('click', () => {
+    if (au.server) return serverFollow(au);
     let list = Store.get('following', []); const on = !list.includes(au.id);
     list = on ? [...list, au.id] : list.filter(x => x !== au.id); Store.set('following', list);
     el('followBtn').classList.toggle('following', on); el('followBtn').setAttribute('aria-pressed', on);
